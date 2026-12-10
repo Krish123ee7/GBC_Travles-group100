@@ -1,0 +1,59 @@
+﻿.hbar{
+    border:solid 2px black;
+    border-radius:5px;
+    display:grid;
+    grid-template-columns: 70px 1fr 130px 100px;
+    align-items: center;
+    gap:15px;
+    box-sizing: border-box;
+    margin-bottom:5px;
+    padding:5px;
+    min-height:75px;
+}
+.table{
+    justify-content: right;
+}
+.himg{
+    border:solid 2px black;
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    overflow:hidden;
+}
+.himg img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+}
+
+.hprice{
+    text-align:right;
+
+}
+.hdesc{
+    margin:0;
+}
+.hname{
+    margin:0 0 4px;
+}
+.hbutton{
+    display:inline-block;
+    text-align:center;
+    border: black solid 1px;
+    background-color:grey;
+    color:white;
+    text-decoration:none;
+}
+.hbutton:hover{
+    background-color:darkgray;
+}
+
+.hotelsearch{
+    border:solid 2px black;
+    border-radius:5px;
+    margin:5px;
+    width:fit-content;
+    padding:15px;
+}

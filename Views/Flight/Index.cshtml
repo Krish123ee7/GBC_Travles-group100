@@ -1,0 +1,123 @@
+﻿@using GBC_Travel_Group_100.Models
+@model IEnumerable<Flight>
+@{
+    ViewData["Title"] = "All Flights";
+}
+<link rel="stylesheet" href="~/css/flight.css" asp-append-version="true"/>
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">All Flights</h2>
+    
+</div>
+
+<!-- Search bar -->
+<div id="flight-search">
+    <form class="d-flex align-items-center" asp-controller="Flight" asp-action="Search" method="get">
+        <div class="input-group">
+            <label class="from" for="From">From:</label>
+            <input id="From" class="form-control me-2" type="text" placeholder="eg Toronto" name="fromString">
+
+            <label class="to" for="To">To:</label>
+            <input id="To" class="form-control me-2" type="text" placeholder="eg Vancouver" name="toString">
+
+            <label class="departure" for="Date">Departure:</label>
+            <input id="Date" class="form-control me-2" type="date" name="dateDate">
+
+            <div>
+                <button class="subbtn" type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- filter -->
+<form asp-controller="Flight" asp-action="filter" method="get">
+    <div class="filterdiv"> 
+        <label>Filter</label>
+        <p>Price range</p>
+        <div class="minmax">
+            
+            <input class="min" type="number" placeholder="min $" name="min">
+            <input class="max" type="number" placeholder="max $" name="max">
+            <br/>
+            <input type="checkbox" id="aircanada" name="aircanada"/> <label for="aircanada"> Air Canada</label>
+            <br/>
+            <input type="checkbox" id="westjet" name="westjet"/><label for="westjet"> WestJet</label>
+            <br/>
+            <input type="checkbox" id="porter" name="porter"/><label for="porter"> Porter</label>
+        </div>
+        <button class="filtbutton" type="submit">Apply Filter</button>
+
+    </div> 
+    
+</form>
+<!-- end of filter -->
+
+<div>
+    <form asp-controller="Flight" asp-action="Sort">
+        <label>
+            Sort by
+            <select onchange="this.form.submit()" name="SortType">
+                <option value="">select</option>
+                <option value="LowToHigh"> Price: Low to High</option>
+                <option value="HighToLow"> Price: High to Low</option>
+            </select>
+        </label>
+    </form>
+</div>
+@if (!Model.Any())
+{
+    <div class="flightAlert" role="alert">There are no flights to show right now.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Airline</th>
+                    <th>Flight</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Stops</th>
+                    <th class="text-end">Price</th>
+                    <th>Availability</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@f.Airline</td>
+                        <td>@f.FlightNumber</td>
+                        <td>@f.Origin &rarr; @f.Destination</td>
+                        <td>@f.DepartureTime.ToString("MMM d, yyyy HH:mm")</td>
+                        <td>@f.ArrivalTime.ToString("MMM d, yyyy HH:mm")</td>
+                        <td>@(f.Stops == 0 ? "Nonstop" : $"{f.Stops} stop{(f.Stops > 1 ? "s" : "")}")</td>
+                        <td class="text-end fw-bold">@f.Price.ToString("C0")</td>
+                        <td>
+                            @if (f.SeatsAvailable == 0)
+                            {
+                                <span class="badge text-bg-danger">Sold out</span>
+                            }
+                            else if (f.SeatsAvailable <= 10)
+                            {
+                                <span class="badge text-bg-warning">Only @f.SeatsAvailable left</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-success">@f.SeatsAvailable seats</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-controller="Flight" asp-action="Details" asp-route-id="@f.FlightId" class="btn btn-outline-dark btn-sm">View Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

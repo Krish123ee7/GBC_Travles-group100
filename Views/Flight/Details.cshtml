@@ -1,0 +1,51 @@
+﻿@using GBC_Travel_Group_100.Models
+@model Flight
+@{
+    ViewData["Title"] = $"{Model.Airline} {Model.FlightNumber}";
+    var duration = Model.ArrivalTime - Model.DepartureTime;
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Flight" asp-action="Search">Flights</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Airline @Model.FlightNumber</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Airline" />
+        }
+        else
+        {
+            <div class="bg-light rounded d-flex align-items-center justify-content-center display-1" style="height:280px;">&#9992;</div>
+        }
+    </div>
+    <div class="col-md-6">
+        <h2 class="fw-bold">@Model.Airline <small class="text-muted fs-5">@Model.FlightNumber</small></h2>
+        <p class="text-muted">@Model.Origin &rarr; @Model.Destination</p>
+        <p class="fs-3 fw-bold mb-1">@Model.Price.ToString("C") <small class="fs-6 fw-normal text-muted">per passenger</small></p>
+        @if (Model.SeatsAvailable > 0)
+        {
+            <p class="text-success">Seats available: <strong>@Model.SeatsAvailable</strong></p>
+        }
+        else
+        {
+            <p class="text-danger fw-bold">Sold out</p>
+        }
+        <dl class="row">
+            <dt class="col-sm-4">Departure</dt>
+            <dd class="col-sm-8">@Model.DepartureTime.ToString("dddd, MMM d, yyyy 'at' HH:mm")</dd>
+            <dt class="col-sm-4">Arrival</dt>
+            <dd class="col-sm-8">@Model.ArrivalTime.ToString("dddd, MMM d, yyyy 'at' HH:mm")</dd>
+            <dt class="col-sm-4">Duration</dt>
+            <dd class="col-sm-8">@((int)duration.TotalHours)h @duration.Minutes.ToString("00")m</dd>
+            <dt class="col-sm-4">Stops</dt>
+            <dd class="col-sm-8">@(Model.Stops == 0 ? "Nonstop" : $"{Model.Stops} stop{(Model.Stops > 1 ? "s" : "")}")</dd>
+        </dl>
+        <a href="javascript:history.back()" class="btn btn-outline-dark">&larr; Back to Search Results</a>
+        <a asp-controller="Flight" asp-action="Search" class="btn btn-dark">All Flights</a>
+    </div>
+</div>

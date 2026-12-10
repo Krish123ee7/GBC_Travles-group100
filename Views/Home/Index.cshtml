@@ -1,0 +1,61 @@
+﻿@section Scripts
+{
+    <script src='~/js/searchScript.js' ></script>
+}
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+<div class="text-center">
+    <h1 class="display-4">Where to next?</h1>
+    <p>Search flights and hotels and compare options.</p>
+</div>
+
+<!-- search bar -->
+
+<div id="searchbar">
+    <div class="tabs">
+        <button class="button" onclick="show_flight_search()">Flights</button>
+        <button class="button" onclick="show_hotel_search()">Hotels</button>
+    </div>
+    <div id="flight-search">
+       
+        
+        
+        <form class="d-flex align-items-center" asp-controller="Flight" asp-action="Search" method="Get">
+
+            <div class="input-group">
+                <!-- Search Input -->
+                <label class="from">From:</label>
+                <input class="form-control me-2" type="text" placeholder="eg Toronto" name="fromSearch" required>
+                <label class="to">To:</label>
+                <input class="form-control me-2" type="text" placeholder="eg vancouver" name="toSearch" required>
+                <label class="departure">Departure:</label>
+                <input class="form-control me-2" type="date" placeholder="mm-dd-yyyy" name="dateDate" required>
+                <!-- Search Button -->
+                <div>
+                    <button class="btn btn-outline-success" type="submit">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                    
+                </div>
+                
+            </div>
+        </form>
+    </div>
+    <div id="hotel-search" style="display: none">
+        <form asp-controller="Hotel" asp-action="Search" method="get">
+            Hotels:
+            <input class="hotelsearch" type="text" placeholder="Search hotels..." name="SearchString" required>
+            <div>
+                <button class="btn btn-outline-success" type="submit">
+                    <i class="fa fa-search"></i> Search
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <!--- -->
+</div>

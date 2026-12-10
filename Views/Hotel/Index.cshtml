@@ -1,0 +1,48 @@
+﻿@model List<GBC_Travel_Group_100.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Hotels";
+}
+<link rel="stylesheet" href="~/css/hotel.css" asp-append-version="true"/>
+<h2>
+    Hotels
+</h2>
+<div class="hotelsearch">
+    <label>Search Hotels:</label>
+    <form asp-controller="Hotel" asp-action="Search" method="get">
+        <input type="text" placeholder="Search..." name="searchString"/>
+        <button type="submit">Search</button>
+    </form>
+
+</div>
+@if (Model.Any())
+{
+    
+    <div class="table">
+        <tbody >
+        @foreach (var hotel in Model)
+        {
+
+
+            <div class="hbar">
+                <div class="himg">
+                    <img src="@hotel.ImageUrl"></img>
+                </div>
+                <div class="hinfo">
+                    <h3 class="hname"> @hotel.Name</h3>
+
+                    <p class="hdesc"> @hotel.Description</p> 
+                </div>
+                <div class="hprice">
+                    &dollar; @hotel.PricePerNight /Night
+                </div>
+                <a asp-action="Details" class="hbutton" asp-route-id="@hotel.HotelId" class="btn btn-info">Details</a>
+            </div>
+        }
+        </tbody>
+    </div>
+}
+else
+{
+    <p>No Hotels available at this moment</p>
+}

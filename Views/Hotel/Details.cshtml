@@ -1,0 +1,60 @@
+﻿@using GBC_Travel_Group_100.Models;
+@model Hotel
+@{
+    ViewData["Title"] = Model.Name;
+    var amenities = (Model.Amenities ?? "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Hotels" asp-action="Search">Hotels</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+</nav>
+<div class="row g-4">
+    <div class="col-md-6">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Name" />
+        }
+        else
+        {
+            <div class="bg-light rounded d-flex align-items-center justify-content-center display-1" style="height:280px;">&#127976;</div>
+        }
+    </div>
+    <div class="col-md-6">
+        <h2 class="fw-bold">@Model.Name</h2>
+        <div class="text-warning fs-5">
+            @(new string('★', Model.StarRating))@(new string('☆', 5 - Model.StarRating))
+            <span class="text-muted fs-6">@Model.StarRating-star</span>
+        </div>
+        <p class="text-muted">@Model.Location@(string.IsNullOrWhiteSpace(Model.Address) ? "" : " · " + Model.Address)</p>
+
+        <p class="fs-3 fw-bold mb-1">@Model.PricePerNight.ToString("C") <small class="fs-6 fw-normal text-muted">/ night</small></p>
+        @if (Model.RoomsAvailable > 0)
+        {
+            <p class="text-success">Rooms available: <strong>@Model.RoomsAvailable</strong></p>
+        }
+        else
+        {
+            <p class="text-danger fw-bold">No rooms available</p>
+        }
+        @if (amenities.Length > 0)
+        {
+            <h6 class="fw-bold">Amenities</h6>
+            <div class="mb-3">
+                @foreach (var a in amenities)
+                {
+                    <span class="badge rounded-pill text-bg-light border me-1">@a</span>
+                }
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p>@Model.Description</p>
+        }
+        <a href="javascript:history.back()" class="btn btn-outline-dark">&larr; Back to Search Results</a>
+        <a asp-controller="Hotels" asp-action="Search" class="btn btn-dark">All Hotels</a>
+    </div>
+</div>

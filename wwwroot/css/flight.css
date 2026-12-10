@@ -1,0 +1,49 @@
+﻿.filterdiv{
+    
+    border:solid black 1px;
+    border-radius:6px;
+    height:fit-content;
+    width:fit-content;
+    padding:10px;
+    float: left;
+    margin:5px;
+    
+    
+}
+
+.min{
+    width:100px;
+}
+.max{
+    width:100px;
+}
+
+.subfilt{
+    width:100%;
+    margin-top:10px;
+}
+
+
+#flight-search{
+    width: 99%;
+    height: 30%;
+    border: 2px solid black;
+    position: relative;
+    border-radius: 15px 15px 15px 15px;
+    padding: 20px 15px 15px;
+    justify-content: center;
+    margin: 10px;
+}
+
+.filtbutton{
+    width:100%;
+}
+
+.flightAlert{
+    border: 3px solid lightgoldenrodyellow;
+    background-color: lightyellow;
+    width:70%;
+    height:fit-content;
+    text-align: center;
+   float : right;
+}
