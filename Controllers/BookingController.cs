@@ -97,6 +97,9 @@ namespace GBC_Travel_Group_100.Controllers
                 return Challenge();
             }
 
+            booking.UserId = userId;
+            ModelState.Remove(nameof(booking.UserId));
+
             if (booking.StartDate.HasValue && booking.StartDate.Value.Date < DateTime.Today)
             {
                 ModelState.AddModelError(nameof(booking.StartDate), "Start date cannot be in the past.");
@@ -201,6 +204,11 @@ namespace GBC_Travel_Group_100.Controllers
                     booking.TotalPrice = unitPrice * booking.Quantity * (booking.Duration ?? 1);
                 }
 
+                if (booking.StartDate.HasValue)
+                {
+                    booking.StartDate = DateTime.SpecifyKind(booking.StartDate.Value.Date, DateTimeKind.Utc);
+                }
+
                 booking.UserId = userId;
                 booking.BookedOn = DateTime.UtcNow;
 
@@ -221,8 +229,9 @@ namespace GBC_Travel_Group_100.Controllers
                     "Failed to save booking for User {UserId} and ServiceType {ServiceType}",
                     userId, booking.ServiceType);
 
+                var detail = ex.InnerException?.Message ?? ex.Message;
                 ModelState.AddModelError(string.Empty,
-                    "We could not complete your booking due to a system error. Please try again.");
+                    $"We could not complete your booking due to a system error: {detail}");
                 ViewData["UnitPrice"] = unitPrice;
                 ViewData["AvailableCount"] = availableCount;
                 ViewData["ListingTitle"] = listingTitle;

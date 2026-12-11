@@ -1,26 +1,28 @@
 using GBC_Travel_Group_100.Data;
-using GBC_Travel_Group_100.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// PostgreSQL + EF Core 9
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+// Identity + Roles (matches _LoginPartial and default Identity UI)
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     {
+        options.SignIn.RequireConfirmedAccount = false;
         options.Password.RequireDigit = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireNonAlphanumeric = true;
         options.Password.RequiredLength = 6;
-        options.Password.RequireNonAlphanumeric = false;
-        options.Password.RequireUppercase = false;
-        options.Password.RequireLowercase = false;
     })
-    .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddDefaultTokenProviders();
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -33,27 +35,51 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Seed roles and default Admin account
-using (var scope = app.Services.CreateScope())
+// Configure the HTTP request pipeline
+if (!app.Environment.IsDevelopment())
 {
-    var services = scope.ServiceProvider;
-    var logger = services.GetRequiredService<ILogger<Program>>();
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Seed Admin role and admin user on startup
+await SeedAdminAsync(app.Services);
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapRazorPages();
+
+app.Run();
+
+static async Task SeedAdminAsync(IServiceProvider services)
+{
+    using var scope = services.CreateScope();
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("SeedAdmin");
+
     try
     {
-        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-        string[] roles = ["Admin", "Traveller"];
-        foreach (var role in roles)
-        {
-            if (!await roleManager.RoleExistsAsync(role))
-            {
-                await roleManager.CreateAsync(new IdentityRole(role));
-            }
-        }
-
+        const string adminRole = "Admin";
         const string adminEmail = "admin@gbctravel.ca";
         const string adminPassword = "AdminPassword123!";
+
+        if (!await roleManager.RoleExistsAsync(adminRole))
+        {
+            await roleManager.CreateAsync(new IdentityRole(adminRole));
+        }
+
         var adminUser = await userManager.FindByEmailAsync(adminEmail);
         if (adminUser == null)
         {
@@ -63,59 +89,31 @@ using (var scope = app.Services.CreateScope())
                 Email = adminEmail,
                 EmailConfirmed = true
             };
-            var created = await userManager.CreateAsync(adminUser, adminPassword);
-            if (created.Succeeded)
+
+            var createResult = await userManager.CreateAsync(adminUser, adminPassword);
+            if (!createResult.Succeeded)
             {
-                await userManager.AddToRoleAsync(adminUser, "Admin");
+                logger.LogError("Failed to create admin user: {Errors}",
+                    string.Join(", ", createResult.Errors.Select(e => e.Description)));
+                return;
             }
         }
-        else if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
+        else
         {
-            await userManager.AddToRoleAsync(adminUser, "Admin");
+            adminUser.EmailConfirmed = true;
+            await userManager.UpdateAsync(adminUser);
+
+            var resetToken = await userManager.GeneratePasswordResetTokenAsync(adminUser);
+            await userManager.ResetPasswordAsync(adminUser, resetToken, adminPassword);
+        }
+
+        if (!await userManager.IsInRoleAsync(adminUser, adminRole))
+        {
+            await userManager.AddToRoleAsync(adminUser, adminRole);
         }
     }
     catch (Exception ex)
     {
-        logger.LogError(ex, "An error occurred while seeding Identity roles and default admin user.");
+        logger.LogError(ex, "An error occurred while seeding the Admin role and user.");
     }
 }
-
-// HTTP request logging
-app.Use(async (context, next) =>
-{
-    var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
-    logger.LogInformation("Request {Method} {Path} from {User}",
-        context.Request.Method,
-        context.Request.Path,
-        context.User.Identity?.Name ?? "Anonymous");
-    await next();
-});
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
-}
-else
-{
-    app.UseDeveloperExceptionPage();
-}
-
-app.UseStatusCodePagesWithReExecute("/Home/Error", "?statusCode={0}");
-
-app.UseHttpsRedirection();
-app.UseRouting();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapStaticAssets();
-
-app.MapControllerRoute(
-        name: "default",
-        pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
-app.MapRazorPages();
-
-app.Run();

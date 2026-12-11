@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GBC_Travles-group100")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3fba2f94d0225ca58b544c7d5d7637cd626e69d1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f9e9d16ceee4d840220d78d04f40bc8dd118c26")]
 [assembly: System.Reflection.AssemblyProductAttribute("GBC_Travles-group100")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GBC_Travles-group100")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

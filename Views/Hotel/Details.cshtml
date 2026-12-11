@@ -54,7 +54,14 @@
         {
             <p>@Model.Description</p>
         }
+        @if (Model.RoomsAvailable > 0)
+        {
+            <a asp-controller="Booking"
+               asp-action="Create"
+               asp-route-hotelId="@Model.HotelId"
+               class="btn btn-dark">Book Hotel</a>
+        }
         <a href="javascript:history.back()" class="btn btn-outline-dark">&larr; Back to Search Results</a>
-        <a asp-controller="Hotels" asp-action="Search" class="btn btn-dark">All Hotels</a>
+        <a asp-controller="Hotel" asp-action="" class="btn btn-dark">All Hotels</a>
     </div>
 </div>
