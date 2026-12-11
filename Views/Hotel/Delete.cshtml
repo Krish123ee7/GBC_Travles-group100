@@ -1,0 +1,30 @@
+﻿@model GBC_Travel_Group_100.Models.Hotel
+
+@{
+    ViewData["Title"] = "Delete Hotel";
+}
+
+<h1>Delete Hotel</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Name</strong>?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3">Price Per Night</dt>
+    <dd class="col-sm-9">$@Model.PricePerNight.ToString("0.00")</dd>
+
+    <dt class="col-sm-3">Rooms Available</dt>
+    <dd class="col-sm-9">@Model.RoomsAvailable</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.HotelId" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Manage" class="btn btn-outline-secondary">Cancel</a>
+</form>

@@ -1,0 +1,46 @@
+﻿@model IEnumerable<GBC_Travel_Group_100.Models.Hotel>
+
+@{
+    ViewData["Title"] = "Manage Hotels";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Manage Hotels</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Hotel</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price / Night</th>
+        <th>Rooms Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Description</td>
+            <td>$@item.PricePerNight.ToString("0.00")</td>
+            <td>@item.RoomsAvailable</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.HotelId" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.HotelId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

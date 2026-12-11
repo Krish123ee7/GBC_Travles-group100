@@ -1,0 +1,50 @@
+﻿@model GBC_Travel_Group_100.Models.Hotel
+
+@{
+    bool isEdit = Model.HotelId != 0;
+    ViewData["Title"] = isEdit ? "Edit Hotel" : "Add Hotel";
+}
+
+<h1>@(isEdit ? "Edit Hotel" : "Add Hotel")</h1>
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" method="post" class="row g-3">
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="HotelId" />
+    }
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="PricePerNight" class="form-label"></label>
+        <input asp-for="PricePerNight" class="form-control" />
+        <span asp-validation-for="PricePerNight" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="RoomsAvailable" class="form-label"></label>
+        <input asp-for="RoomsAvailable" class="form-control" />
+        <span asp-validation-for="RoomsAvailable" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 mt-3">
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Save Changes" : "Create")</button>
+        <a asp-action="Manage" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

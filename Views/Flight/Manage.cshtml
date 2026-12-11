@@ -1,0 +1,50 @@
+﻿@model IEnumerable<GBC_Travel_Group_100.Models.Flight>
+
+@{
+    ViewData["Title"] = "Manage Flights";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Manage Flights</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Flight</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+    <tr>
+        <th>Airline</th>
+        <th>Flight #</th>
+        <th>Route</th>
+        <th>Departure</th>
+        <th>Price</th>
+        <th>Seats Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Airline</td>
+            <td>@item.FlightNumber</td>
+            <td>@item.Origin &rarr; @item.Destination</td>
+            <td>@item.DepartureTime.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            <td>$@item.Price.ToString("0.00")</td>
+            <td>@item.SeatsAvailable</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.FlightId" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.FlightId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,33 @@
+﻿@model GBC_Travel_Group_100.Models.Flight
+
+@{
+    ViewData["Title"] = "Delete Flight";
+}
+
+<h1>Delete Flight</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Airline @Model.FlightNumber</strong> (@Model.Origin &rarr; @Model.Destination)?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Airline</dt>
+    <dd class="col-sm-9">@Model.Airline</dd>
+
+    <dt class="col-sm-3">Flight Number</dt>
+    <dd class="col-sm-9">@Model.FlightNumber</dd>
+
+    <dt class="col-sm-3">Route</dt>
+    <dd class="col-sm-9">@Model.Origin &rarr; @Model.Destination</dd>
+
+    <dt class="col-sm-3">Price</dt>
+    <dd class="col-sm-9">$@Model.Price.ToString("0.00")</dd>
+
+    <dt class="col-sm-3">Seats Available</dt>
+    <dd class="col-sm-9">@Model.SeatsAvailable</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.FlightId" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Manage" class="btn btn-outline-secondary">Cancel</a>
+</form>

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<GBC_Travel_Group_100.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Car Rentals";
+    var pickupLocation = ViewData["PickupLocation"] as string;
+    var carType = ViewData["CarType"] as string;
+}
+
+<h1>Car Rentals</h1>
+
+<form asp-action="Index" method="get" class="row g-3 mb-4">
+    <div class="col-md-5">
+        <label for="pickupLocation" class="form-label">Pickup Location</label>
+        <input type="text" id="pickupLocation" name="pickupLocation" value="@pickupLocation" class="form-control" placeholder="e.g., Toronto, ON" />
+    </div>
+    <div class="col-md-5">
+        <label for="carType" class="form-label">Car Type</label>
+        <input type="text" id="carType" name="carType" value="@carType" class="form-control" placeholder="e.g., Sedan, SUV, Compact" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No car rentals match your search criteria.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Model" style="height: 180px; object-fit: cover;" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Company - @item.Model</h5>
+                        <p class="card-text mb-1"><strong>Type:</strong> @item.CarType</p>
+                        <p class="card-text mb-1"><strong>Pickup:</strong> @item.PickupLocation</p>
+                        <p class="card-text mb-1"><strong>Price:</strong> $@item.PricePerDay.ToString("0.00") / day</p>
+                        <p class="card-text"><strong>Available:</strong> @item.CarsAvailable</p>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-action="Details" asp-route-id="@item.CarRentalId" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,50 @@
+﻿@model IEnumerable<GBC_Travel_Group_100.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Manage Car Rentals";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Manage Car Rentals</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add New Car Rental</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+    <tr>
+        <th>Company</th>
+        <th>Model</th>
+        <th>Type</th>
+        <th>Pickup Location</th>
+        <th>Price / Day</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Company</td>
+            <td>@item.Model</td>
+            <td>@item.CarType</td>
+            <td>@item.PickupLocation</td>
+            <td>$@item.PricePerDay.ToString("0.00")</td>
+            <td>@item.CarsAvailable</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CarRentalId" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.CarRentalId" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

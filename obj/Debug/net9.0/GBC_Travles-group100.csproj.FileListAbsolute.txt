@@ -251,8 +251,8 @@ C:\Users\krish\OneDrive\Desktop\college\2026fall\comp2139\GBC_Travles-group100\G
 C:\Users\krish\OneDrive\Desktop\college\2026fall\comp2139\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\ref\GBC_Travles-group100.dll
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\appsettings.Development.json
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\appsettings.json
-C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.staticwebassets.endpoints.json
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.staticwebassets.runtime.json
+C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.staticwebassets.endpoints.json
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.exe
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.deps.json
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\bin\Debug\net9.0\GBC_Travles-group100.runtimeconfig.json
@@ -426,8 +426,11 @@ C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compre
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\nezrqnk58p-muycvpuwrr.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\v0zgfp0y55-87fc7y1x7t.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\yfc7ypekbg-mlv21k5csn.gz
-C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\th15plt3on-b9sayid5wm.gz
+C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\er0qrjq828-kxliern96o.gz
+C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\bxp8nk80bd-35lkfe5zwg.gz
+C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\th15plt3on-fob9xv7zvb.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\amezuics0n-61n19gt1b8.gz
+C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\97fkspngal-2ck4w14uzk.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\tijp9pqhuj-xtxxf3hu2r.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\pq16qbukau-t1cqhe9u97.gz
 C:\Users\krish\GBC_Travles-group100\GBC_Travles-group100\obj\Debug\net9.0\compressed\vc2jnlahsy-c2jlpeoesf.gz
